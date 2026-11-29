@@ -93,6 +93,42 @@
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/Module_2/Demonstration 1/fastapi-llm-app/.venv/Scripts/python.exe",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 4 Demo 1: ChromaDB semantic search",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module 4/Demonstration 1/demo1_chromadb_semantic_search/demo1_chromadb_semantic_search.py",
+            "cwd": "${workspaceFolder}/Module 4/Demonstration 1/demo1_chromadb_semantic_search",
+            "python": "${workspaceFolder}/Module 4/Demonstration 1/demo1_chromadb_semantic_search/venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 4 Demo 2: FAISS Flat vs HNSW",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module 4/Demonstration 2/demo2_faiss_flat_vs_hnsw/demo2_faiss_benchmark.py",
+            "cwd": "${workspaceFolder}/Module 4/Demonstration 2/demo2_faiss_flat_vs_hnsw",
+            "python": "${workspaceFolder}/Module 4/Demonstration 2/demo2_faiss_flat_vs_hnsw/venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 4 Demo 3: Hybrid search",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module 4/Demonstration 3/demo3_hybrid_search/demo3_hybrid_search.py",
+            "cwd": "${workspaceFolder}/Module 4/Demonstration 3/demo3_hybrid_search",
+            "python": "${workspaceFolder}/Module 4/Demonstration 3/demo3_hybrid_search/venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 4 Demo 4: UMAP visualization",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module 4/Demonstration4/demo4_umap_visualization/demo4_umap_visualization.py",
+            "cwd": "${workspaceFolder}/Module 4/Demonstration4/demo4_umap_visualization",
+            "python": "${workspaceFolder}/Module 4/Demonstration4/demo4_umap_visualization/venv/Scripts/python.exe",
+            "console": "integratedTerminal"
         }
     ]
 }
