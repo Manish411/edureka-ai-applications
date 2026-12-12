@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "shopease_triage": "./triage_graph.py:graph"
+  },
+  "env": ".env"
+}
