@@ -15,7 +15,7 @@ Hands-on Python, FastAPI, Streamlit, Gradio, LangChain, Vector DB, and LangGraph
 | **Module 3** | Prompting, Structured Extraction & Tool Routing | `Module_3/README.md`, `Demonstration1`–`3` notebooks, `FastAPI_Groq_Extensions/` |
 | **Module 4** | Vector Databases & Semantic Search | `Module 4/Demonstration 1` (`chromadb`), `Demonstration 2` (`faiss`), `Demonstration 3` (`hybrid search`), `Demonstration4` (`umap`) |
 | **Module 5** | Persistence, RAG Pipelines & Multi-Query Retrieval | `Module_5/Demonstration1 (1)`–`Demonstration3`, standalone `.ipynb` notebooks |
-| **Module 6** | Tool-Using Agents, Structured Pipelines & RAG | `Module_6/runnable_demos/` (`demo_1_research` through `demo_5_research_structured`) |
+| **Module 6** | Tool-Using Agents, Structured Pipelines, RAG & LCEL | `Module_6/` (`demo_1_research` through `demo_6_lcel_multi_chain`) |
 | **Module 7** | Stateful Workflows & Agents with LangGraph | `Module_7/runnable_demos/` (`demo_1_routing_graph` through `demo_4_order_state_machine`) |
 
 ---

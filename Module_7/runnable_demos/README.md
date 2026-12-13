@@ -2,8 +2,6 @@
 
 Self-contained, runnable local copies of all four Module 7 LangGraph demonstrations. Each demo has its own Python 3.12 virtual environment (`.venv`) and reads its `GROQ_API_KEY` from its local `.env` file (Demos 1–3; Demo 4 runs 100% locally with no API key).
 
-> **Note:** The original ZIPs and folders in `Demonstration 1`–`Demonstration 4` are left unchanged (their `.env` files shipped with placeholder `OPENROUTER_API_KEY` values).
-
 ## Demo Objectives
 
 1. **Demo 1 — Conditional Routing Graph (`demo_1_routing_graph`)**
