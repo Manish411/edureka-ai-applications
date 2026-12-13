@@ -1,3 +1,7 @@
+
+One note link: https://1drv.ms/o/c/34a07b1482c86235/IgCJ43m5WYuFRrXEC7op2h5DAalmBCfkf4-YrhfzMu1O4m0?e=CpS4Mj
+
+
 # Module 2 — Classroom Demonstration Environment Guide
 
 This repository contains all three classroom demonstrations for **Module 2: FastAPI, Streamlit & Gradio for AI Apps**. Every demonstration is pre-configured, tested, and ready for immediate live execution in VS Code.
