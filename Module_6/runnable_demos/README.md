@@ -1,16 +1,16 @@
-# Module 6 runnable demos
+# Module 6 Runnable Demos
 
-These are runnable local copies of the three uploaded Module 6 demos. The source ZIPs and PDFs one level up were left unchanged.
+Runnable local copies of the Module 6 agentic AI and RAG demonstrations.
 
-Each demo has its own Python 3.14 virtual environment and reads its Groq credentials from its local `.env` file. Do not commit `.env`; it is ignored by Git. `.env.example` shows the required variable names.
+Each demo has its own virtual environment (`.venv`) and reads its Groq credentials from its local `.env` file (copy `.env.example` to `.env`; `.env` is ignored by Git).
 
-The research demo uses Bing RSS for no-key web search (the original Tavily key was not configured) and a restricted arithmetic tool. The SQL and weather demos use Groq tool calling. The weather source is Open-Meteo and needs no API key.
+- **Demo 1 (`demo_1_research`):** Web search (Bing RSS, no API key required) + restricted AST calculator agent.
+- **Demo 2 (`demo_2_sql`):** SQLite tool-calling agent over the Chinook database.
+- **Demo 3 (`demo_3_weather`):** Fault-tolerant weather agent using `ToolRetryMiddleware` and Open-Meteo.
+- **Demo 4 (`demo_4_rag_langgraph`):** Grounded RAG over local policy Markdown files using Chroma + LangGraph evidence routing.
+- **Demo 5 (`demo_5_research_structured`):** Modular folder-structured version of Demo 1 (`src/config.py`, `src/prompts.py`, `src/tools/`, `src/agent/`, `tests/`).
 
-## Open in VS Code
-
-Open `Module_6/runnable_demos` in VS Code, then open a terminal in the demo folder you want to run. In VS Code, use **Python: Select Interpreter** and select that demo's `.venv\Scripts\python.exe`. The commands call the virtual environment directly, so activation is optional.
-
-## Demo 1: Research assistant
+## Demo 1: Research Assistant
 
 ```powershell
 cd .\demo_1_research
@@ -18,36 +18,46 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe research_agent.py
 ```
 
-For the Streamlit UI, run `.\.venv\Scripts\python.exe -m streamlit run app.py` instead. Example question: `Find a recent estimate for the population of Japan and calculate 2% of it.`
+For the Streamlit UI:
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+```
+Example question: `Find a recent estimate for the population of Japan and calculate 2% of it.`
 
-## Demo 2: SQL agent
+## Demo 2: SQL Agent
 
 ```powershell
 cd .\demo_2_sql
+.\.venv\Scripts\python.exe download_db.py
 $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe sql_agent.py
 ```
 
-`Chinook.db` is already downloaded. To fetch it again if needed, run `.\.venv\Scripts\python.exe download_db.py`.
-
-## Demo 3: Fault-tolerant weather agent
+## Demo 3: Fault-Tolerant Weather Agent
 
 ```powershell
 cd .\demo_3_weather
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8503
 ```
-
-The Streamlit page has a simulated failure-rate slider so learners can see retries. For a terminal version, run `.\.venv\Scripts\python.exe retry_agent.py`.
-
+Terminal version: `.\.venv\Scripts\python.exe retry_agent.py`
 
 ## Demo 4: Grounded RAG with LangChain and LangGraph
-
-This separate teaching demo retrieves relevant chunks from local ShopEase policy files in Chroma, then routes through a LangGraph evidence gate to either a Groq answer with source citations or an abstention. It complements Demos 1–3 by grounding answers in a private document collection.
 
 ```powershell
 cd .\demo_4_rag_langgraph
 .\.venv\Scripts\python.exe ingest.py
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe run_demo.py
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8504
 ```
+See [demo_4_rag_langgraph/README.md](demo_4_rag_langgraph/README.md) for pipeline details.
 
-The first indexing run downloads the local embedding model. See [the Demo 4 teaching guide](demo_4_rag_langgraph/README.md) for the lecture sequence and explanation script.
+## Demo 5: Structured Research Assistant
+
+```powershell
+cd .\demo_5_research_structured
+.\.venv\Scripts\python.exe -m pytest -v
+$env:PYTHONIOENCODING = 'utf-8'
+.\.venv\Scripts\python.exe run_cli.py -q "Find a recent estimate for the population of Japan and calculate 2% of it."
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8505
+```
+See [demo_5_research_structured/README.md](demo_5_research_structured/README.md) for the project layout.

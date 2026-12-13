@@ -12,6 +12,8 @@
 *.ppt
 *.jpg
 *.jpeg
+*INSTRUCTOR_GUIDE.md
+*TEACHING_SCRIPT.md
 
 # Python Virtual Environments
 .venv/
