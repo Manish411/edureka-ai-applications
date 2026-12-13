@@ -1,0 +1,12 @@
+.env
+**/.env
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.langgraph_api/
+**/.langgraph_api/
+graph.png
+graph.mmd
