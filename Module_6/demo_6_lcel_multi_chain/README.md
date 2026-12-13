@@ -1,6 +1,15 @@
 # Module 6, Demo 6: Multi-Chain & Multi-LLM LCEL Pipeline
 
-Composes **multiple LangChain Expression Language (LCEL) chains** and **three Groq LLMs** into a single `Runnable` pipeline using `|`, `RunnableParallel`, `RunnablePassthrough.assign`, `RunnableLambda`, and `StrOutputParser`.
+## Objective
+Compose **multiple LangChain Expression Language (LCEL) chains** and **three specialized Groq LLMs** into one `Runnable` pipeline using `|`, `RunnableParallel`, `RunnablePassthrough.assign`, `RunnableLambda`, and `StrOutputParser`.
+
+## How the Code Works
+- **`src/config.py` & `src/components/llms.py`**: Load `GROQ_API_KEY` and instantiate `ModelBundle` with three distinct `ChatGroq` models: `fast_llm` (`openai/gpt-oss-20b`), `writer_llm` (`openai/gpt-oss-120b`), and `reviewer_llm` (`qwen/qwen3.8-27b`).
+- **`src/prompts.py`**: Defines `OUTLINE_PROMPT`, `DEEP_DIVE_PROMPT`, `ANALOGY_AND_PITFALLS_PROMPT`, and `SYNTHESIS_PROMPT`.
+- **`src/components/transforms.py`**: Provides pure-Python `RunnableLambda` helpers (`compute_draft_metrics()` for word counts/reading time and `prepare_synthesis_inputs()` for prompt flattening).
+- **`src/chains/multi_llm_pipeline.py`**: Connects Stage 1 (`fast_llm` outline) -> Stage 2 (`RunnableParallel` running `writer_llm` + `reviewer_llm` concurrently) -> Stage 3 (`RunnableLambda` metrics) -> Stage 4 (`reviewer_llm` synthesis) via `RunnablePassthrough.assign(...)` and `|`.
+- **`run_cli.py`, `app.py` & `tests/test_pipeline.py`**: CLI runner, Streamlit UI showing every stage, and offline `pytest` tests using mock `RunnableLambda` LLMs.
+- **Environment:** Python 3.14 (`.venv` with `requirements.txt`), `GROQ_API_KEY` in `.env`.
 
 ## Pipeline Architecture
 

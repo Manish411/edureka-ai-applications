@@ -1,6 +1,16 @@
 # Module 6, Demo 4: Grounded RAG with LangChain and LangGraph
 
-Retrieves relevant passages from local ShopEase policy Markdown files (`data/*.md`) stored in Chroma, then routes through a LangGraph evidence-score gate (`RETRIEVAL_SCORE_THRESHOLD`) to either a Groq answer with source citations (`generate`) or an abstention (`abstain`) when retrieval evidence is weak.
+## Objective
+Retrieve relevant passages from local ShopEase policy Markdown files (`data/*.md`) stored in Chroma, then route through a LangGraph evidence-score gate (`RETRIEVAL_SCORE_THRESHOLD`) to either a Groq answer with source citations (`generate`) or an abstention (`abstain`) when retrieval evidence is weak.
+
+## How the Code Works
+- **`ingest.py`**: `load_source_documents()` reads `data/*.md`, splits them with `RecursiveCharacterTextSplitter(chunk_size=420, chunk_overlap=70)`, embeds chunks locally using `sentence-transformers/all-MiniLM-L6-v2` (`get_embeddings()`), and persists vectors + `source` metadata to `chroma_store/`.
+- **`rag_graph.py`**:
+  - `RAGState(TypedDict)`: Tracks `question`, `retrieved`, `max_score`, `route`, and `answer`.
+  - `retrieve_context()`: Runs `similarity_search_with_relevance_scores(..., k=4)` and routes to `"generate"` if any chunk meets `SCORE_THRESHOLD` (default `0.25`), or `"abstain"` otherwise.
+  - `generate_grounded_answer()` & `abstain()`: Either calls `ChatGroq` (`MODEL_NAME`, default `openai/gpt-oss-120b`) citing `[filename]` or returns a safe out-of-scope response.
+- **`run_demo.py` & `app.py`**: Execute sample questions in the terminal or provide an interactive Streamlit UI displaying retrieved chunks and scores.
+- **Environment:** Python 3.14 (`.venv` with `requirements.txt`), `GROQ_API_KEY` in `.env`.
 
 ## Pipeline
 

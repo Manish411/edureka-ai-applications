@@ -1,6 +1,12 @@
 # Demonstration 2: Streaming AI Responses with Streamlit and FastAPI
 
-This demonstration showcases real-time Server-Sent Events (SSE) streaming from a FastAPI backend to an interactive Streamlit chat interface.
+## Objective
+Stream token-by-token LLM responses from a FastAPI Server-Sent Events (SSE) backend to an interactive Streamlit chat interface while preserving session history and reporting completion-token usage.
+
+## How the Code Works
+- **`src/config.py`**: Loads `GROQ_API_KEY` and `MODEL_NAME` from `.env`.
+- **`src/sse_backend.py`**: Defines `ChatMessage`/`ChatRequest` schemas, exposes `GET /` and `POST /stream`, calls `client.chat.completions.create(..., stream=True)`, and yields `data: {"content": ...}\n\n` SSE events followed by usage metadata and `data: [DONE]\n\n` via `StreamingResponse`.
+- **`src/app.py`**: Renders a Streamlit chat UI (`st.session_state` history) that posts messages to `http://127.0.0.1:8000/stream` and updates the assistant bubble progressively with a live cursor (`▌`).
 
 ---
 
@@ -63,4 +69,4 @@ cd "Module_2\Demonstration 2\streamlit-ai-streaming"
    Explain Agentic AI in simple terms.
    ```
 3. Click send (or press Enter).
-4. Observe the progressive streaming effect: tokens arrive chunk-by-chunk via SSE with a live cursor indicator (`▌`), and conversation history is retained in session state.
+4. Observe the progressive streaming effect: tokens arrive chunk-by-chunk via SSE with a live cursor indicator (`▌`), and conversation history is retained in session state. After each answer, the chat displays the elapsed response time and the completion-token count reported by the API.

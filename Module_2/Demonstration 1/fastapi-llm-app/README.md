@@ -1,6 +1,13 @@
 # Demonstration 1: Building Your First FastAPI LLM Endpoint
 
-This demonstration teaches how to build, configure, and serve a RESTful FastAPI endpoint powered by Groq's high-speed LLM inference engine.
+## Objective
+Serve a RESTful FastAPI backend powered by Groq (`POST /generate`) with Pydantic request/response validation, interactive Swagger docs (`/docs`), and a standalone Python test client.
+
+## How the Code Works
+- **`src/config.py`**: Loads `GROQ_API_KEY` and `MODEL_NAME` from `.env`.
+- **`src/models.py`**: Defines `PromptRequest` (`prompt: str`) and `PromptResponse` (`response`, `model`, `status`) so FastAPI automatically validates JSON payloads and documents schemas.
+- **`src/main.py`**: Initializes `FastAPI` and `Groq(api_key=GROQ_API_KEY)`, exposes `GET /` (health check) and `POST /generate` (calls `client.chat.completions.create(...)` at `temperature=0.2`, `max_tokens=300`), and maps failures to HTTP errors.
+- **`test_api.py`**: Sends sample requests to `http://127.0.0.1:8000` to verify the running API as an external client.
 
 ---
 

@@ -1,6 +1,15 @@
 # Module 6, Demo 5: Structured Tool-Using Research Assistant
 
-A modular version of Demo 1 (`demo_1_research`), organizing the Groq tool-calling research assistant into separated configuration, prompt, tool, agent, and test modules.
+## Objective
+Reorganize Demo 1 (`demo_1_research`) into a modular, testable project layout separating configuration, prompts, tools, agent wiring, and offline unit tests.
+
+## How the Code Works
+- **`src/config.py`**: Loads and validates `GROQ_API_KEY`, `MODEL_NAME`, `REQUEST_TIMEOUT_SECONDS`, and `MAX_SEARCH_RESULTS` from `.env` via `get_settings()`.
+- **`src/prompts.py`**: Stores `RESEARCH_SYSTEM_PROMPT` separately from Python execution logic.
+- **`src/tools/web_search.py` & `src/tools/calculator.py`**: Implement `search_web` (Bing RSS), `read_webpage` (HTTPS-only HTML text extraction), and `calculate` (AST-based arithmetic evaluator blocking arbitrary code execution), exported together as `RESEARCH_TOOLS`.
+- **`src/agent/research_agent.py`**: `build_research_agent()` wires `ChatGroq` + `RESEARCH_TOOLS` + prompt; `run_research_query()` invokes the agent and pairs `tool_calls` with `ToolMessage` results via `extract_tool_trace()`.
+- **`run_cli.py`, `app.py` & `tests/test_tools.py`**: Shared CLI (`-q` or interactive), Streamlit UI with live tool trace, and offline `pytest` unit tests.
+- **Environment:** Python 3.14 (`.venv` with `requirements.txt`), `GROQ_API_KEY` in `.env`.
 
 ## Project Structure
 

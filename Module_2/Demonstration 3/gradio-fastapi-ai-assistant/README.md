@@ -1,6 +1,12 @@
 # Demonstration 3: Gradio AI Assistant with FastAPI Backend
 
-This demonstration showcases a full-featured multimodal AI assistant integrating a Gradio UI with a FastAPI REST backend. It supports text prompts, document text extraction (.pdf and .txt), and image analysis using Groq's vision models.
+## Objective
+Build a multimodal AI assistant combining a Gradio UI (text prompts, `.pdf`/`.txt` document uploads, and image uploads) with a FastAPI REST backend powered by Groq text and vision models.
+
+## How the Code Works
+- **`src/config.py`**: Loads `GROQ_API_KEY`, `MODEL_NAME`, and `VISION_MODEL_NAME` from `.env`.
+- **`src/fastapi_backend.py`**: Defines `PromptRequest` (including optional `image_base64` and `image_mime_type`) and `PromptResponse`; `generate_llm_response()` routes image requests to `VISION_MODEL_NAME` using base64 `image_url` payloads and text requests to `MODEL_NAME`.
+- **`src/app.py`**: Launches the Gradio interface (`http://127.0.0.1:7860`), extracts text from uploaded `.pdf`/`.txt` files or base64-encodes uploaded images, and forwards requests to the FastAPI backend (`http://127.0.0.1:8000`).
 
 ---
 
