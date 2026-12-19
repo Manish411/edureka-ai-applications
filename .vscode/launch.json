@@ -129,6 +129,117 @@
             "cwd": "${workspaceFolder}/Module_4/Demonstration4/demo4_umap_visualization",
             "python": "${workspaceFolder}/Module_4/Demonstration4/demo4_umap_visualization/venv/Scripts/python.exe",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 1: Approval Gate (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 1/DEMO_1/approval_gate.py",
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 1/DEMO_1",
+            "python": "${workspaceFolder}/Module_8/Demonstration 1/DEMO_1/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 1: Approval Gate (Streamlit :8531)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app.py",
+                "--server.port",
+                "8531"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 1/DEMO_1",
+            "python": "${workspaceFolder}/Module_8/Demonstration 1/DEMO_1/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 2: SQLite Checkpoint Start (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2/sqlite_checkpoint.py",
+            "args": [
+                "start"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2",
+            "python": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 2: SQLite Checkpoint Resume (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2/sqlite_checkpoint.py",
+            "args": [
+                "resume"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2",
+            "python": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 2: SQLite Checkpoint (Streamlit :8532)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app.py",
+                "--server.port",
+                "8532"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2",
+            "python": "${workspaceFolder}/Module_8/Demonstration 2/DEMO_2/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 3: Parallel Send Fan-Out (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 3/DEMO_3/send_fanout.py",
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 3/DEMO_3",
+            "python": "${workspaceFolder}/Module_8/Demonstration 3/DEMO_3/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 3: Parallel Send Fan-Out (Streamlit :8533)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app.py",
+                "--server.port",
+                "8533"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 3/DEMO_3",
+            "python": "${workspaceFolder}/Module_8/Demonstration 3/DEMO_3/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 4: 4-Agent Consulting Loop (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/consulting_cli.py",
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4",
+            "python": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 4: 4-Agent Consulting Loop (Streamlit :8534)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app.py",
+                "--server.port",
+                "8534"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4",
+            "python": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
         }
     ]
 }

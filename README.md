@@ -17,6 +17,7 @@ Hands-on Python, FastAPI, Streamlit, Gradio, LangChain, Vector DB, and LangGraph
 | **Module 5** | Persistence, RAG Pipelines & Multi-Query Retrieval | `Module_5/Demonstration1 (1)`–`Demonstration3`, standalone `.ipynb` notebooks |
 | **Module 6** | Tool-Using Agents, Structured Pipelines, RAG & LCEL | `Module_6/` (`demo_1_research` through `demo_6_lcel_multi_chain`) |
 | **Module 7** | Stateful Workflows & Agents with LangGraph | `Module_7/runnable_demos/` (`demo_1_routing_graph` through `demo_4_order_state_machine`) |
+| **Module 8** | Human-in-the-Loop, Checkpointing, Fan-Out & Multi-Agent Loops | `Module_8/Demonstration 1`–`4` (`DEMO_1` through `DEMO_4`) |
 
 ---
 
