@@ -36,13 +36,17 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8533
 ```
 
-### Demo 4 — 4-Agent Consulting Workflow (`Critic -> Analyst` Feedback Loop + Groq)
+### Demo 4 — 4-Agent Consulting Workflow (Automated Critic & Human-in-the-Loop + Groq)
 ```powershell
 cd "Module_8\Demonstration 4\DEMO_4"
 $env:PYTHONIOENCODING = 'utf-8'
-.\.venv\Scripts\python.exe -m pytest -v test_consulting_graph.py
+.\.venv\Scripts\python.exe -m pytest -v
+# Automated Critic loop (4A)
 .\.venv\Scripts\python.exe consulting_cli.py
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8534
+# Human-in-the-Loop post-Critic gate (4B)
+.\.venv\Scripts\python.exe consulting_hitl_cli.py
+.\.venv\Scripts\python.exe -m streamlit run hitl_app.py --server.port 8535
 ```
 
 ## Run in VS Code

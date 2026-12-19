@@ -1,26 +1,26 @@
-# Module 8 — Demo 4: 4-Agent Consulting Workflow with Critic Feedback Loop
+# Module 8 — Demo 4: 4-Agent Consulting Workflow (Automated Critic & Human-in-the-Loop Variants)
 
-## Objective
-Implement a structured multi-agent consulting workflow in **LangGraph** (`Researcher -> Analyst <-> Critic -> Report`) where the **Critic Agent** evaluates the **Analyst Agent's** draft using structured output and routes incomplete work **back to the Analyst** for revision before the **Report Agent** writes the final client brief.
+This folder includes **two complementary variants** of the 4-agent consulting workflow (`Researcher`, `Analyst`, `Critic`, `Report`):
+
+1. **Demo 4A (Automated Critic Loop):** `consulting_graph.py`, `consulting_cli.py`, `app.py` (port `8534`) — the Critic Agent decides `"revise"` vs. `"approve"` automatically.
+2. **Demo 4B (Human-in-the-Loop Post-Critic Gate):** `consulting_hitl_graph.py`, `consulting_hitl_cli.py`, `hitl_app.py` (port `8535`) — the Critic Agent provides an advisory score & feedback, then pauses via `interrupt()` so a **human** decides whether to send work back to the Analyst (with optional notes) or approve for the Report Agent (`Command(resume=...)`).
 
 ## Graph Flow
 
 ```text
-START
-  └─> researcher (collects semiconductor supplier risk intelligence)
-        └─> analyst <──(Critic says "revise" & revisions remain)──┐
-              └─> critic (structured CriticReview: approve/revise)┘
-                    └─("approve" or max revisions reached)─> report ─> END
+Demo 4A (Automated):
+  START -> researcher -> analyst <-> critic -> report -> END
+
+Demo 4B (Human-in-the-Loop):
+  START -> researcher -> analyst -> critic -> human_review (interrupt)
+                            ^                        |
+                            +---("revise" + notes)---+---> ("approve") -> report -> END
 ```
 
 ## How the Code Works
-- **`consulting_graph.py`**:
-  - `ConsultingState(TypedDict)`: Tracks `client_question`, `research_notes`, `analysis_draft`, `critique_feedback`, `critique_status`, `critique_score`, `revision_count`, `max_revisions`, `history`, and `final_report`.
-  - `CriticReview(BaseModel)`: Pydantic schema enforced via `ChatGroq.with_structured_output(CriticReview)` returning `status` (`"approve"` | `"revise"`), `score` (`1..10`), and actionable `feedback`.
-  - `route_after_critic()`: Conditional edge returning `"analyst"` if `critique_status == "revise"` and `revision_count <= max_revisions`, otherwise `"report"`.
-- **`consulting_cli.py`**: Streams node updates (`stream_mode="updates"`) to display every agent pass and revision loop in the terminal.
-- **`app.py`**: Interactive Streamlit UI showing live status updates, the Critic loop trace, and the final client-ready report.
-- **`test_consulting_graph.py`**: Fast offline `pytest` tests verifying the `Critic -> Analyst` revision loop and `max_revisions` cap.
+- **`consulting_graph.py` / `consulting_cli.py` / `app.py` (Demo 4A):** Uses `CriticReview` structured output and `route_after_critic()` to loop back to `analyst` while `revision_count <= max_revisions`.
+- **`consulting_hitl_graph.py` / `consulting_hitl_cli.py` / `hitl_app.py` (Demo 4B):** Adds `human_review_node` (`interrupt({...})`) after `critic_node`, compiled with `InMemorySaver()`, so `route_after_human()` routes based on the human's `Command(resume={"decision": ..., "notes": ...})` instead of the Critic's decision.
+- **`test_consulting_graph.py` & `test_consulting_hitl_graph.py`:** Offline `pytest` suites testing both the automated Critic loop and the HITL post-Critic interrupt/resume loop.
 
 ## Environment & Prerequisites
 - **Python:** 3.12 (`.venv` with `langgraph`, `langchain`, `langchain-groq`, `pydantic`, `python-dotenv`, `streamlit`, `pytest`)
@@ -30,7 +30,15 @@ START
 ```powershell
 cd "Module_8\Demonstration 4\DEMO_4"
 $env:PYTHONIOENCODING = 'utf-8'
-.\.venv\Scripts\python.exe -m pytest -v test_consulting_graph.py
+
+# Run all offline unit tests
+.\.venv\Scripts\python.exe -m pytest -v
+
+# Demo 4A — Automated Critic loop
 .\.venv\Scripts\python.exe consulting_cli.py
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8534
+
+# Demo 4B — Human-in-the-Loop post-Critic gate
+.\.venv\Scripts\python.exe consulting_hitl_cli.py
+.\.venv\Scripts\python.exe -m streamlit run hitl_app.py --server.port 8535
 ```

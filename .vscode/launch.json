@@ -240,6 +240,30 @@
             "cwd": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4",
             "python": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/.venv/Scripts/python.exe",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 4B: HITL Post-Critic Consulting (CLI)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/consulting_hitl_cli.py",
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4",
+            "python": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Module 8 Demo 4B: HITL Post-Critic Consulting (Streamlit :8535)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "hitl_app.py",
+                "--server.port",
+                "8535"
+            ],
+            "cwd": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4",
+            "python": "${workspaceFolder}/Module_8/Demonstration 4/DEMO_4/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
         }
     ]
 }

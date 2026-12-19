@@ -65,6 +65,7 @@ def get_default_llm() -> ChatGroq:
         api_key=api_key,
         temperature=0.2,
         max_tokens=1800,
+        max_retries=6,
     )
 
 
