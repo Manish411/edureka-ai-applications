@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from langsmith import Client
 
 from demo1_tracing import SAMPLE_MESSAGES, answer_customer, inspect_run
-from shopease_llm import project_name, tracing_enabled
+from shopease_llm import trace_destination, tracing_enabled
 from support_agent import build_agent
 
 load_dotenv()
@@ -21,7 +21,7 @@ def _agent():
 
 with st.sidebar:
     st.header("Session")
-    st.write(f"**Project:** `{project_name()}`")
+    st.write(f"**Agent:** `{trace_destination()}`")
     st.write(f"**Tracing:** {'✅ on' if tracing_enabled() else '⚠️ off'}")
     if not tracing_enabled():
         st.warning("Set LANGSMITH_TRACING=true and LANGSMITH_API_KEY in .env.")

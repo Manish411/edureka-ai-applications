@@ -76,6 +76,10 @@ def tracing_enabled() -> bool:
     )
 
 
-def project_name() -> str:
-    """Return the configured LangSmith project name."""
-    return os.getenv("LANGSMITH_PROJECT", "shopease-support")
+def trace_destination() -> str:
+    """Return the configured LangSmith agent destination."""
+    agent_id = os.getenv("LANGSMITH_AGENT_ID", "trial")
+    environment = os.getenv("LANGSMITH_AGENT_ENVIRONMENT", "local")
+    return f"{agent_id} / {environment}"
+
+
