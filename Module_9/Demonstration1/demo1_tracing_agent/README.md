@@ -16,7 +16,7 @@ python -m streamlit run app.py   # UI
 ```
 
 ## What to look for in LangSmith
-Open the `shopease-support` project. Each customer message is one trace:
+Open agent `trial` in the `local` environment. Each customer message is one trace:
 `shopease_support_turn` → `shopease_agent` → model calls + `lookup_order_db` /
 `load_return_policy` retriever spans. Click any span for its inputs, outputs,
 latency and token counts.

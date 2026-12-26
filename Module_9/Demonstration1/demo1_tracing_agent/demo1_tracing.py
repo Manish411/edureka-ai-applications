@@ -5,7 +5,7 @@ import uuid
 from dotenv import load_dotenv
 from langsmith import Client, get_current_run_tree, traceable
 
-from shopease_llm import project_name, tracing_enabled
+from shopease_llm import trace_destination, tracing_enabled
 from support_agent import build_agent
 
 load_dotenv()
@@ -81,7 +81,7 @@ def main() -> None:
         print("! LANGSMITH_TRACING is not 'true' — running WITHOUT tracing.")
         print("  Set LANGSMITH_TRACING=true and LANGSMITH_API_KEY in .env to trace.\n")
 
-    print(f"LangSmith project: {project_name()}\n")
+    print(f"LangSmith agent: {trace_destination()}\n")
     agent = build_agent()
     client = Client() if tracing_enabled() else None
     session_id = f"sess-{uuid.uuid4().hex[:8]}"
@@ -114,7 +114,7 @@ def main() -> None:
         print("\nFeedback 'helpfulness' attached to the last run.")
 
     print("\nOpen https://smith.langchain.com and select the "
-          f"'{project_name()}' project to inspect the traces.")
+          f"'{trace_destination()}' agent environment to inspect the traces.")
 
 
 if __name__ == "__main__":

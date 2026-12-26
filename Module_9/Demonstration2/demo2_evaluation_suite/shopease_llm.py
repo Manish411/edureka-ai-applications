@@ -24,15 +24,12 @@ def langsmith_configured() -> bool:
 if not langsmith_configured():
     os.environ["LANGSMITH_TRACING"] = "false"
 
-MODEL = os.environ.get("MODEL_NAME") or os.environ.get("MODEL") or "openai/gpt-oss-120b"
-
-
 def get_llm(temperature: float = 0.0, max_tokens: int = 600):
     """Build a chat model client from Groq, Anthropic, or OpenRouter in .env."""
     groq_key = _valid_key("GROQ_API_KEY")
     if groq_key:
         return ChatGroq(
-            model=MODEL,
+            model=os.environ.get("MODEL_NAME") or "openai/gpt-oss-20b",
             temperature=temperature,
             max_tokens=max(max_tokens, 1024),
             max_retries=6,
