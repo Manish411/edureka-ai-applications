@@ -1,0 +1,18 @@
+# Demo 3 — Structured browser extraction via Playwright MCP
+# Python 3.10+ required. Version ranges keep you on the current 1.3.x line.
+
+langchain>=1.3,<1.4
+langgraph>=1.2,<2
+langchain-openai>=1.4,<2          # OpenRouter (OpenAI-compatible) — primary
+langchain-anthropic>=1.1,<2       # Anthropic — optional fallback
+langchain-mcp-adapters>=0.3,<0.4  # MCP <-> LangChain/LangGraph bridge
+mcp>=1.28,<2                       # official MCP Python SDK
+pydantic>=2.7                      # typed extraction schema
+pandas>=2.0                        # table display in the UI
+streamlit>=1.60,<2
+python-dotenv>=1.0
+
+# The Playwright MCP server is a Node package launched via npx at runtime:
+#   npx -y @playwright/mcp@latest --headless --isolated
+# Requires Node.js 18+. On first run it downloads a browser; if that fails run:
+#   npx playwright install chromium
