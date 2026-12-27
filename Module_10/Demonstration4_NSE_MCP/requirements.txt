@@ -1,0 +1,6 @@
+mcp[cli]<2
+groq
+python-dotenv
+httpx
+nsekit
+streamlit
